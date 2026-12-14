@@ -3,229 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jiahao Wu — UCLA Computer Science student. Full-stack and WebGL projects.">
+  <meta name="description" content="Jiahao Wu, Computer Science student at UCLA. Projects, education and resume.">
+  <meta name="theme-color" content="#07080d">
   <title>Jiahao Wu | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
 
-  <nav class="site-nav" aria-label="Primary">
+  <nav class="nav" aria-label="Primary">
+    <a class="logo" href="#top">JW<span>.</span></a>
     <ul>
-      <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+    <a class="btn btn-small" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-inner">
-        <p class="hero-greet">Hello! 👋</p>
-        <h1 id="hero-heading" class="hero-title">
-          I&rsquo;m <span class="hero-name">Jiahao Wu</span>
-        </h1>
-        <p class="hero-sub">Computer Science Student · Los Angeles, CA</p>
-        <ul class="hero-social" aria-label="Social links">
-          <li>
-            <a href="mailto:2063493151nba@gmail.com" aria-label="Email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
-            </a>
+    <header class="hero" id="top">
+      <canvas id="snake" aria-hidden="true"></canvas>
+      <div class="wrap hero-content">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Looking for software engineering internships</p>
+        <h1><span>Jiahao</span> <span class="gradient">Wu</span></h1>
+        <p class="lead">Computer Science student at UCLA.<br>Working on <span id="rotator" data-words="AI agent pipelines|infrastructure|AI game tools|homelab monitoring">AI agent pipelines</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#projects">See my projects</a>
+          <a class="btn" href="resume.pdf" download="Jiahao_Wu_Resume.pdf">Download resume</a>
+        </div>
+      </div>
+      <p class="game-hint" aria-hidden="true">Move your cursor to steer the snake <b>·</b> eaten: <span id="score">0</span></p>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Algorithms</span><i>✦</i><span>Operating Systems</span><i>✦</i><span>Computer Graphics</span><i>✦</i><span>Computer Networks</span><i>✦</i><span>C++</span><i>✦</i>
+        <span>Algorithms</span><i>✦</i><span>Operating Systems</span><i>✦</i><span>Computer Graphics</span><i>✦</i><span>Computer Networks</span><i>✦</i><span>C++</span><i>✦</i>
+      </div>
+    </div>
+
+    <section id="projects" class="wrap section" aria-labelledby="projects-title">
+      <p class="kicker reveal">01 / Work</p>
+      <h2 id="projects-title" class="reveal">Projects</h2>
+      <div class="grid">
+
+        <article class="card card-wide reveal">
+          <div class="art art-site" aria-hidden="true">
+            <div class="mock mock-old"><b></b><b></b><b></b><b></b></div>
+            <div class="mock mock-new"><b></b><b></b><b></b><b></b></div>
+            <em></em>
+          </div>
+          <div class="card-body">
+            <p class="meta">Personal project · in progress · built with Claude Code agents</p>
+            <h3>AI Web Agency</h3>
+            <p class="what">Website redesign pipeline with human approval</p>
+            <ul>
+              <li>Designed and built, using Claude Code agents, a pipeline that finds small businesses with weak websites, builds sample redesigns in a sandbox, and drafts outreach for human approval (dry run).</li>
+              <li>Specified a state-machine core that updates status and an append-only event log in one transaction, backed by a transactional job queue.</li>
+              <li>Verified recovery with tests that kill the running worker at six points and check that exactly one of each record remains.</li>
+            </ul>
+            <ul class="tags"><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>gVisor</li><li>Playwright</li></ul>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="art art-wave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="card-body">
+            <p class="meta">Solo project · in progress</p>
+            <h3>GameMax</h3>
+            <p class="what">AI game coach for Windows</p>
+            <ul>
+              <li>Desktop app with offline wake word, Whisper speech-to-text and streamed text-to-speech replies.</li>
+              <li>Combat detection from audio loudness and screen regions, a per-session cost budget and a rule-based model router.</li>
+            </ul>
+            <ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>OpenAI API</li><li>Vosk</li></ul>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="art art-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="card-body">
+            <p class="meta">Personal project</p>
+            <h3>HomeOps Monitor</h3>
+            <p class="what">Monitoring service for my homelab</p>
+            <ul>
+              <li>Collectors on five machines send CPU, memory and disk readings to a REST API that stores them in PostgreSQL.</li>
+              <li>Alerts for high usage, silent hosts and old or missing backups, with a web dashboard, about 35 tests and CI.</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
+          </div>
+        </article>
+
+        <article class="card card-wide reveal">
+          <div class="art art-rack" aria-hidden="true">
+            <div><i></i><i></i><i></i></div>
+            <div><i></i><i></i><i></i></div>
+            <div><i></i><i></i><i></i></div>
+          </div>
+          <div class="card-body">
+            <p class="meta">Personal infrastructure</p>
+            <h3>Homelab Server</h3>
+            <p class="what">Always-on Proxmox box with private remote access</p>
+            <ul>
+              <li>Set up an always-on Proxmox server with Linux containers for development and a self-hosted Nextcloud.</li>
+              <li>Built private remote access with Tailscale and SSH without exposing ports to the internet, and synced files across devices.</li>
+              <li>Scheduled nightly container backups, added Wake-on-LAN, and set the server to restart after a power loss.</li>
+            </ul>
+            <ul class="tags"><li>Proxmox</li><li>LXC</li><li>Docker</li><li>Tailscale</li><li>Linux</li></ul>
+          </div>
+        </article>
+
+        <article class="card card-full reveal">
+          <div class="art art-board" aria-hidden="true">
+            <div><b></b><b></b><b></b></div>
+            <div><b></b><b></b></div>
+            <div><b></b></div>
+            <em></em>
+          </div>
+          <div class="card-body">
+            <p class="meta">4-person team · UCLA CS 35L</p>
+            <h3>SyncSphere</h3>
+            <p class="what">Team project management web app</p>
+            <ul>
+              <li>Contributed features to a team web app for workspaces, projects and tasks with live updates.</li>
+            </ul>
+            <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="education" class="wrap section" aria-labelledby="education-title">
+      <p class="kicker reveal">02 / Background</p>
+      <h2 id="education-title" class="reveal">Education &amp; skills</h2>
+
+      <div class="split">
+        <ol class="timeline">
+          <li class="reveal">
+            <time>Expected 2028</time>
+            <h3>University of California, Los Angeles</h3>
+            <p>B.S. in Computer Science</p>
           </li>
-          <li>
-            <a href="https://github.com/JJSoulboy" rel="noopener noreferrer" aria-label="GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
+          <li class="reveal">
+            <time>June 2025</time>
+            <h3>Pasadena City College</h3>
+            <p>A.S. Natural Sciences &amp; Applied Science · Dean&rsquo;s Honors</p>
           </li>
+        </ol>
+
+        <div class="panel reveal">
+          <h3>Skills</h3>
+          <dl>
+            <dt>Programming</dt><dd>C++, Python, JavaScript, TypeScript, SQL, Java</dd>
+            <dt>Backend &amp; data</dt><dd>REST API design (FastAPI, Node/Express), PostgreSQL, pytest, unit and integration testing</dd>
+            <dt>Infrastructure</dt><dd>Linux, Docker, Docker Compose, GitHub Actions, Proxmox, Tailscale, SSH, monitoring and logging</dd>
+            <dt>AI engineering</dt><dd>Claude Code and Cursor agent workflows, multi-agent pipelines, prompt design, OpenAI API, reviewing and testing AI-generated code</dd>
+            <dt>Frontend</dt><dd>React, Electron, Playwright</dd>
+            <dt>Languages</dt><dd>Fluent in English, Mandarin and Cantonese</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel courses reveal">
+        <h3>Coursework</h3>
+        <ul class="tags">
+          <li>Algorithms &amp; Complexity</li><li>Data Structures</li><li>Operating Systems</li><li>Theory of Computing</li><li>Computer Graphics</li><li>Software Construction</li><li>Digital Logic Design</li><li>Probability &amp; Statistics</li><li>Linear Algebra</li><li>Discrete Mathematics</li>
+          <li>Computer Networks</li>
         </ul>
       </div>
     </section>
 
-    <section id="about" class="section-block">
-      <div class="section-inner">
-        <header class="section-head">
-          <h2 class="section-title"><span class="title-mark">About</span> Me</h2>
-        </header>
-        <div class="section-body about-body">
-          <p>I study Computer Science at UCLA with a focus on algorithms, systems programming, and shipping reliable software. I care about clear architecture and solid fundamentals.</p>
-          <p>I transferred from Pasadena City College, where I graduated from the Honors Program with Dean&rsquo;s Honors every term—training that pushed me to learn fast, communicate clearly, and sweat the details.</p>
-          <div class="skill-pills" aria-label="Skills">
-            <span>JavaScript</span>
-            <span>React</span>
-            <span>Node.js</span>
-            <span>C++</span>
-            <span>PostgreSQL</span>
-            <span>Three.js</span>
-            <span>Git</span>
-            <span>Tailwind CSS</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section-block section-alt">
-      <div class="section-inner">
-        <header class="section-head">
-          <h2 class="section-title"><span class="title-mark">Proj</span>ects</h2>
-        </header>
-        <div class="section-body projects-list">
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-idx">01</span>
-            </div>
-            <h3 class="project-card-title">SyncSphere</h3>
-            <p class="project-card-desc">Real-time team collaboration dashboard: React + Vite, Express/PostgreSQL, custom SSE for instant DB sync, OpenAI summaries, and session-based auth.</p>
-            <div class="project-tags">
-              <span>React</span>
-              <span>Node.js</span>
-              <span>PostgreSQL</span>
-              <span>SSE</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-idx">02</span>
-            </div>
-            <h3 class="project-card-title">Alien Snake 3D</h3>
-            <p class="project-card-desc">Interactive 3D browser game: WebGL pipeline, third-person camera, collision &amp; hawk AI, cube-shatter VFX, and scaling difficulty per level.</p>
-            <div class="project-tags">
-              <span>Three.js</span>
-              <span>WebGL</span>
-              <span>JavaScript</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-idx">03</span>
-            </div>
-            <h3 class="project-card-title">Portfolio Website</h3>
-            <p class="project-card-desc">Static portfolio on GitHub Pages—fast load, responsive layout, and a clean place to showcase coursework and projects.</p>
-            <div class="project-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>GitHub Pages</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section-block">
-      <div class="section-inner">
-        <header class="section-head">
-          <h2 class="section-title"><span class="title-mark">Expe</span>rience</h2>
-        </header>
-        <div class="section-body">
-          <div class="timeline">
-            <article class="timeline-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="exp-card">
-                <div class="exp-card-head">
-                  <div>
-                    <h3 class="exp-role">Full-Stack Developer</h3>
-                    <p class="exp-company">SyncSphere — Team Project</p>
-                  </div>
-                  <time class="exp-dates" datetime="2026">2026</time>
-                </div>
-                <ul class="exp-list">
-                  <li>Architected a client-server platform with React and an Express/PostgreSQL backend; custom SSE module broadcasts database changes to all subscribed clients in real time.</li>
-                  <li>Designed relational schema with cascading deletes; atomic invite flows, email-normalized registration, and role-based access (member, manager, owner).</li>
-                  <li>Integrated OpenAI for daily project summaries with template fallback; activity logging with ILIKE search and bcrypt session auth over HTTP-only cookies.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="exp-card">
-                <div class="exp-card-head">
-                  <div>
-                    <h3 class="exp-role">Game Developer</h3>
-                    <p class="exp-company">Alien Snake 3D — Team Project</p>
-                  </div>
-                  <time class="exp-dates" datetime="2026">2026</time>
-                </div>
-                <ul class="exp-list">
-                  <li>Built a 3D snake game with the full WebGL pipeline: affine transforms, third-person camera, perspective projection, and mouse-driven movement.</li>
-                  <li>Implemented collision detection, hawk AI with bouncing motion, power-ups, and a level system that scales speed and obstacles each round.</li>
-                  <li>Coordinated via Git branching and code review; added shatter animations and dynamic wall transparency to improve playability.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="section-block section-alt">
-      <div class="section-inner">
-        <header class="section-head">
-          <h2 class="section-title"><span class="title-mark">Edu</span>cation</h2>
-        </header>
-        <div class="section-body edu-list">
-          <article class="edu-card">
-            <div class="edu-card-head">
-              <h3 class="edu-degree">Bachelor of Science in Computer Science</h3>
-              <time class="edu-dates" datetime="2027-06">Expected 2027</time>
-            </div>
-            <p class="edu-school">University of California, Los Angeles</p>
-            <ul class="edu-details">
-              <li>Dean&rsquo;s Honors · Algorithms &amp; systems programming focus</li>
-              <li>Coursework: Algorithms &amp; Complexity, Computer Architecture, Data Structures, Systems Programming, Software Construction</li>
-              <li>Math: Calculus, Linear Algebra, Discrete Mathematics, Differential Equations</li>
-            </ul>
-          </article>
-
-          <article class="edu-card">
-            <div class="edu-card-head">
-              <h3 class="edu-degree">Associate of Science, Natural Sciences &amp; Applied Science</h3>
-              <time class="edu-dates" datetime="2025-06">2025</time>
-            </div>
-            <p class="edu-school">Pasadena City College</p>
-            <ul class="edu-details">
-              <li>Honors Program graduate; Dean&rsquo;s Honors every term</li>
-              <li>Foundation for upper-division CS at UCLA</li>
-            </ul>
-          </article>
-        </div>
+    <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
+      <p class="kicker reveal">03 / Contact</p>
+      <h2 id="contact-title" class="reveal">Let&rsquo;s <span class="gradient">talk</span>.</h2>
+      <p class="reveal">Based in Los Angeles. Email is the fastest way to reach me.</p>
+      <div class="actions reveal">
+        <a class="btn btn-solid" href="mailto:2063493151nba@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/JJSoulboy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/jiahao-wu-b02b69295" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <strong>Jiahao Wu</strong>
-        <span class="footer-role">Computer Science Student</span>
-        <ul class="footer-social" aria-label="Social">
-          <li>
-            <a href="mailto:2063493151nba@gmail.com" aria-label="Email">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/JJSoulboy" rel="noopener noreferrer" aria-label="GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div class="footer-right">
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
-        </nav>
-        <p class="footer-copy">&copy; 2026 Jiahao Wu</p>
-      </div>
-    </div>
+  <footer class="wrap footer">
+    <span>&copy; 2026 Jiahao Wu</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>
